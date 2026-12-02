@@ -160,6 +160,7 @@ Add a custom connector with URL `https://pikasim.com/mcp` (purchases come back a
 | `search_phone_plans` | Search phone-number eSIMs (real carrier number + voice + SMS + data). |
 | `get_package_details` | Full details for a plan: coverage, data, voice/SMS allowance, duration, price, networks, purchase URL. |
 | `check_country_coverage` | What PikaSim plans cover a country: data and phone-number buckets with counts and price ranges. |
+| `get_esim_privacy_facts` | Privacy and network facts for a destination: whether a local SIM needs ID, VPN legality, data retention, data protection law (each sourced), the local networks and the countries where traffic exits. |
 | `get_pricing` | USD price for a specific plan (data or phone-number) by `packageCode`. |
 | `get_phone_plan_pricing` | USD price + voice/SMS/data allowance for a specific phone-number eSIM. |
 | `search_sms_services` | Search SMS verification services (Discord, Google, Telegram, … or "Other" for anything unlisted). |

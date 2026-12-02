@@ -32,7 +32,7 @@ still work.
 
 ## Tool map (~30 tools; names are self-describing)
 
-- **Discovery (keyless):** `search_esim_packages`, `check_country_coverage`,
+- **Discovery (keyless):** `search_esim_packages`, `check_country_coverage`, `get_esim_privacy_facts`,
   `get_pricing`, `get_package_details`, `search_phone_plans`,
   `get_phone_plan_pricing`, `search_sms_services`, `get_sms_service_countries`,
   `list_sms_rentals` (live stock), `search`, `fetch`.
