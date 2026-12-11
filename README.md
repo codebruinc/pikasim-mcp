@@ -156,7 +156,7 @@ Add a custom connector with URL `https://pikasim.com/mcp` (purchases come back a
 | Tool | Description |
 |------|-------------|
 | `create_wallet` | **Onboard autonomously.** Create a new prepaid wallet in one call: returns a wallet code and an `ak_live_` API key. The wallet starts at $0. No account, email, KYC, or browser. Reconnect with the key, fund it from $1 with `create_deposit`, and buy. |
-| `search_esim_packages` | Search eSIM plans by country, region, or keyword. Returns **both** data and phone-number buckets. |
+| `search_esim_packages` | Search eSIM plans by country, region, or keyword. Returns **both** data and phone-number buckets. `type: "monthly"` lists the plans that renew every month from the wallet; `type: "forever"` shows the Forever eSIM (global data that never expires, flat price per GB). |
 | `search_phone_plans` | Search phone-number eSIMs (real carrier number + voice + SMS + data). |
 | `get_package_details` | Full details for a plan: coverage, data, voice/SMS allowance, duration, price, networks, purchase URL. |
 | `check_country_coverage` | What PikaSim plans cover a country: data and phone-number buckets with counts and price ranges. |
@@ -173,6 +173,7 @@ Add a custom connector with URL `https://pikasim.com/mcp` (purchases come back a
 |------|-------------|
 | `check_balance` | Check your agent-wallet balance. |
 | `purchase_esim` | Buy a data eSIM. Returns activation info (ICCID, QR, SM-DP+). With no key, returns a checkout link for the plan instead. |
+| `purchase_forever_esim` | Buy the Forever eSIM (global data that never expires, whole GB) or add GB to an existing Forever line. Returns the line page the user opens to install it. |
 | `purchase_phone_plan` | Buy a phone-number eSIM (real number + voice + SMS + data). With no key, returns a checkout link for the plan instead. |
 | `get_esim_status` | Live status, data usage, and expiration of an eSIM. |
 | `get_topup_options` | List valid top-up packages for an existing eSIM. |

@@ -43,7 +43,11 @@ still work.
   Lightning/BTC/XMR/USDT invoice the agent can pay itself, plus a payment-page
   URL to hand a human), `list_transactions`, `list_orders`.
 - **Purchase:** `purchase_esim`, `purchase_phone_plan` (authed: charge the
-  wallet; keyless: return a checkout link for the exact plan),
+  wallet; keyless: return a checkout link for the exact plan). Pass
+  `monthly: true` (wallet only) for a plan `search_esim_packages`
+  `type: "monthly"` lists: it renews every month from the wallet, so confirm
+  with the user; stop it with `set_auto_renew`. `purchase_forever_esim`
+  (wallet only): global data that never expires, or GB added to a line,
   `order_sms_verification` → poll `check_sms_verification`,
   `rent_sms_number` → `get_sms_rental_messages` / `extend_sms_rental`.
 - **Fleet (authed):** `list_esims`, `get_esim_status`, `get_topup_options`,
