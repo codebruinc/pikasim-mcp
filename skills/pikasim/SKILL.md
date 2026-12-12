@@ -85,6 +85,9 @@ Real money moves on every purchase. Non-negotiable rules:
   auto-refund to the wallet if nothing arrives in 20 minutes; that refund is
   the remedy: don't fight for a code that isn't coming, try another number or
   country instead.
+- **Respect spend limits.** A `SPEND_LIMIT` refusal charged nothing; tell
+  the user, never retry, split, or deposit around it. To test a flow without
+  real money use the sandbox, `https://pikasim.com/mcp/sandbox`.
 - **Refunds:** unused eSIMs can usually be cancelled back to the wallet
   (`cancel_esim`); activated/used ones cannot. Don't promise refunds beyond
   that.

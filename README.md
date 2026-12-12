@@ -91,7 +91,7 @@ Don't assume "eSIM" means data-only. PikaSim sells:
 
 1. **Data eSIMs**: anonymous data plans across 190+ countries, from **$0.75**. Discover with `search_esim_packages` / `check_country_coverage`; buy with `purchase_esim`.
 2. **Phone-number eSIMs**: a **real carrier phone number** (not VoIP) with voice calls, SMS, and data. US plans give a real **+1** number on AT&T and T-Mobile; global plans cover 157 countries. Discover with `search_phone_plans`; buy with `purchase_phone_plan`.
-3. **SMS verification numbers**: receive-only numbers for getting verification codes, no eSIM involved. **Quick SMS**: a one-time code on a temporary number, auto-refund if nothing arrives in 20 minutes (`search_sms_services` → `get_sms_service_countries` → `order_sms_verification` → poll `check_sms_verification`). **Long-term rentals**: keep a number for days to months and receive multiple SMS, with live stock shown per duration (`list_sms_rentals` → `rent_sms_number` → `get_sms_rental_messages` / `extend_sms_rental`).
+3. **SMS verification numbers**: receive-only numbers for getting verification codes, no eSIM involved. **Quick SMS**: a one-time code on a temporary number, auto-refund if nothing arrives in 20 minutes (`search_sms_services` → `get_sms_service_countries` → `order_sms_verification` → `check_sms_verification` with `waitSeconds: 45`, which waits and returns the moment the code lands, no polling loop). **Long-term rentals**: keep a number for days to months and receive multiple SMS, with live stock shown per duration (`list_sms_rentals` → `rent_sms_number` → `get_sms_rental_messages` / `extend_sms_rental`); `set_auto_renew` with the rental's `receiptId` renews it from the wallet a day before it ends.
 
 `search_esim_packages` and `check_country_coverage` return **both** eSIM lines in separate buckets. Package codes appear in `[brackets]`: pass them to the matching purchase tool.
 
@@ -184,12 +184,15 @@ Add a custom connector with URL `https://pikasim.com/mcp` (purchases come back a
 | `create_deposit` | Fund your wallet (min $1). Returns **agent-payable** Lightning, USDT (TRC-20), Monero, and Bitcoin destinations inline so an agent holding crypto pays with no human, plus a payment page (card + 50+ altcoins) for a human. |
 | `cancel_esim` | Cancel an **unused** eSIM and refund to your wallet (only if never installed/activated). |
 | `order_sms_verification` | Buy a quick SMS number for one verification code (single-use, 20 min, auto-refund if no SMS). |
-| `check_sms_verification` | Poll a quick SMS order for the incoming code. |
+| `check_sms_verification` | Read a quick SMS order's code. Pass `waitSeconds` (up to 50) and one call waits for the code to land. |
 | `cancel_sms_verification` | Cancel a waiting quick SMS order for an immediate refund. |
 | `list_sms_orders` | List your quick SMS orders and rental numbers. |
 | `rent_sms_number` | Rent a long-term receive-only SMS number (extendable; not for banking/financial verification). |
-| `get_sms_rental_messages` | Read a rental number's inbox. |
+| `rent_keep_number` | Rent a US real mobile number locked to one app (or any app) for 30 or 90 days, to re-verify later. |
+| `get_sms_rental_messages` | Read a rental number's inbox. `waitSeconds` (up to 50) waits for a new message. |
 | `extend_sms_rental` | Extend a rental before expiry: days are added on top of the current expiry. |
+| `cancel_sms_rental` | Cancel a rental for a refund while it is still eligible (no message received yet). |
+| `set_auto_renew` | Auto-renew from the wallet: an eSIM (`iccid`) renews its plan; an SMS rental (`receiptId`) is extended a day before it ends, never above a price cap. Confirm with the user first. |
 
 ---
 
@@ -210,6 +213,26 @@ The plain `https://pikasim.com/mcp` URL browses and returns checkout links, and 
 - Balance is prepaid credit for purchases: it never expires and is not redeemable for cash.
 
 > There's also a separate **reseller** program at https://pikasim.com/reseller: a B2B track with its own `pk_live_` key and a 10% discount. Reseller keys also work on this MCP server at 10% off retail.
+
+### Spend limits
+
+A wallet can be capped so an agent never spends more than you meant:
+
+- **Per day and per purchase**, on the wallet dashboard (only the wallet code can change it).
+- **Per connection**, on the OAuth consent page when you connect an app.
+- **Per process**, with a header in your MCP client config, next to the key, where the model cannot change it:
+
+```bash
+claude mcp add --transport http pikasim https://pikasim.com/mcp \
+  --header "Authorization: Bearer ak_live_YOUR_KEY" \
+  --header "X-PikaSim-Spend-Limit-Cents: 2500"
+```
+
+The strictest limit applies, counted per UTC day. The header can only lower the dashboard limit, never raise it. A refused purchase charges nothing and says why; `check_balance` shows what is left today. Under a limit, recurring spend (`monthly: true`, `set_auto_renew` on) is the wallet owner's call.
+
+### Sandbox: test without paying
+
+Connect `https://pikasim.com/mcp/sandbox` and call `create_wallet`: you get an `ak_test_` key with a $500 play balance. Every tool works as on the live server against the real catalog and prices, but nothing is real: eSIMs get fake ICCIDs that cannot be installed, and every SMS code is `000000`, about 10 seconds after the order. Test keys work only on the sandbox and live keys never work there; a sandbox wallet expires 14 days after its last use.
 
 ---
 

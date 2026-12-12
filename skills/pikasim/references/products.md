@@ -44,11 +44,12 @@ Receive-only numbers for getting codes; nothing to install.
 
 - **Quick verification**: one-time code on a temporary number:
   `search_sms_services` → `get_sms_service_countries` →
-  `order_sms_verification` → poll `check_sms_verification`.
+  `order_sms_verification` → `check_sms_verification` with `waitSeconds: 45`.
   **Auto-refunds to the wallet if no code arrives in 20 minutes.**
 - **Rentals**: keep a number days-to-months, receive unlimited codes:
   `list_sms_rentals` (live stock) → `rent_sms_number` →
-  `get_sms_rental_messages`, extend with `extend_sms_rental`.
+  `get_sms_rental_messages`, extend with `extend_sms_rental`, or let it
+  renew itself with `set_auto_renew` (`receiptId`).
 
 **Use when:** signing up for a service that demands a phone number, testing
 SMS flows, one-off OTP needs.

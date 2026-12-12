@@ -48,8 +48,11 @@ still work.
   `type: "monthly"` lists: it renews every month from the wallet, so confirm
   with the user; stop it with `set_auto_renew`. `purchase_forever_esim`
   (wallet only): global data that never expires, or GB added to a line,
-  `order_sms_verification` → poll `check_sms_verification`,
-  `rent_sms_number` → `get_sms_rental_messages` / `extend_sms_rental`.
+  `order_sms_verification` → `check_sms_verification` with
+  `waitSeconds: 45` (one call waits for the code; no polling loop),
+  `rent_sms_number` / `rent_keep_number` → `get_sms_rental_messages`
+  (also takes `waitSeconds`) / `extend_sms_rental`; `set_auto_renew` with a
+  `receiptId` renews a rental from the wallet before it ends (confirm first).
 - **Fleet (authed):** `list_esims`, `get_esim_status`, `get_topup_options`,
   `topup_esim`, `cancel_esim` (unused → refund to wallet),
   `cancel_sms_verification`, `cancel_sms_rental`.
@@ -69,3 +72,14 @@ still work.
 Common trap: connecting only `/mcp/wallet` in a headless environment: it
 401-challenges for OAuth and a headless agent can't complete the browser
 consent. Headless agents should use `/mcp` with a Bearer key instead.
+
+## Testing and limits
+
+- **Sandbox:** `https://pikasim.com/mcp/sandbox` + `create_wallet` → an
+  `ak_test_` key with a $500 play balance. Same tools, real catalog, nothing
+  real is bought (fake ICCIDs, SMS code always `000000`). Test keys never work
+  on the live server, live keys never work on the sandbox.
+- **Spend limit:** send `X-PikaSim-Spend-Limit-Cents: <cents>` on every
+  request to cap the day's spend (it can only lower the wallet's own limit).
+  A refusal returns `code: SPEND_LIMIT` and charges nothing: tell the user, do
+  not retry or deposit around it.

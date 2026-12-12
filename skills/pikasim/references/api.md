@@ -73,6 +73,10 @@ curl -H "X-API-Key: $KEY" -H 'Content-Type: application/json' \
 #   -> poll GET /sms/orders/{orderId} until the code arrives (20-min auto-refund)
 # rentals: POST /sms/rentals · GET /sms/rentals/{receiptId}/messages
 #          POST /sms/rentals/{receiptId}/extend · /cancel
+#          GET|POST /sms/rentals/{receiptId}/auto-renew {action: on|off, days?, priceCapCents?}
+# spend limit: send X-PikaSim-Spend-Limit-Cents: <cents> on every request to
+# cap the UTC day (can only lower the wallet's own limit); a refusal is 403
+# {code: "SPEND_LIMIT"} and charges nothing.
 ```
 
 All wallet responses are `{"success": true, "data": {...}}` or
