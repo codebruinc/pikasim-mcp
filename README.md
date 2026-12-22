@@ -166,6 +166,7 @@ Add a custom connector with URL `https://pikasim.com/mcp` (purchases come back a
 | `search_sms_services` | Search SMS verification services (Discord, Google, Telegram, … or "Other" for anything unlisted). |
 | `get_sms_service_countries` | Countries offering a quick SMS number for one service, with live price, success rate, and VoIP vs real-mobile flag. |
 | `list_sms_rentals` | Long-term SMS rental numbers with duration tiers, live prices, and **live stock** per duration. |
+| `get_order_help` | Help **after** a purchase: whether a checkout link was paid, whether its eSIM is active, what to do when a number is refused, a code never arrives, there is no service or the eSIM will not install, and how to reach support. Read-only; never returns install codes. |
 
 ### Authenticated tools (require an `ak_live_` agent-wallet key)
 
